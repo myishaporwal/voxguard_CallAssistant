@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Overview"},{"path":"/audits","title":"Call Audits"},{"path":"/violations","title":"Violation Explorer"},{"path":"/calls/:id","title":"Call Detail"},{"path":"/policies","title":"Policies & System Metrics"},{"path":"/admin/configuration","title":"System Configuration"},{"path":"/admin/access","title":"Teams & Access"}]}

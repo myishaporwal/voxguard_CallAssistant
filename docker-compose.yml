@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: voxguard-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-voxguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voxguard_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-voxguard}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - voxguard_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-voxguard} -d ${POSTGRES_DB:-voxguard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  voxguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voxguard-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-voxguard}:${POSTGRES_PASSWORD:-voxguard_secret}@postgres:5432/${POSTGRES_DB:-voxguard}
+      VOXGUARD_CORS_ORIGINS: ${VOXGUARD_CORS_ORIGINS:-http://localhost:8000,http://localhost:5173}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+
+volumes:
+  voxguard_pgdata:
