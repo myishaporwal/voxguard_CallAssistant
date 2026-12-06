@@ -180,7 +180,19 @@ Set-Location ..
 ```
 
 ---
+## Verified Docker Execution
 
+- One-command execution: `docker compose up --build -d`
+- Clean Docker build: 85.7 seconds
+- PostgreSQL 16 migration: successful
+- Sample evaluation: 7 submitted, 6 audited, 1 rejected
+- Decisions: PASS=1, ESCALATE=2, BREACH=3
+- Sample evaluation duration: 460.43 ms
+- Sample evaluation throughput: 15.20 calls/second
+- API health check: HTTP 200; database connected
+- Full clean startup and sample evaluation completed successfully within the 3-minute execution requirement in the observed environment.
+
+---
 ## Observed Verification & Benchmark Notes
 
 - **Local Windows test run (without live PostgreSQL daemon):** `144 passed, 3 skipped`. The three PostgreSQL integration tests were skipped because `VOXGUARD_TEST_DATABASE_URL` was not configured in that run.
