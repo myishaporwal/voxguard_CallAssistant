@@ -38,6 +38,7 @@ Built with React 18, Vite, and TypeScript (`frontend/`), served by FastAPI in pr
 * **Unit & Invariant Suite:** `144 passed, 3 skipped` (`18.79s`) on the local Windows run without a PostgreSQL test URL. The three PostgreSQL integration tests were subsequently executed against PostgreSQL 16 and all `3 passed` (`46.23s`). `ruff check src tests` passed, and `tsc --noEmit && vite build` completed in `1.35s`.
 * **1,000-Concurrent-Submission Invariant:** `AuditPipeline` deduplicated 1,000 concurrent submissions into `1` unique result (`deduplicated_count=999`).
 * **Sample Batch CLI:** `7` calls (`6` audited, `1` rejected) completed in `352.60ms` (`19.85 calls/s`), `PASS=1`, `ESCALATE=2`, `BREACH=3`.
+* Docker End-to-End Execution: Clean Docker Compose build completed in 85.7s. PostgreSQL 16 migration succeeded, and the sample batch completed in 460.43ms (15.20 calls/s): 7 submitted, 6 audited, 1 rejected; PASS=1, ESCALATE=2, BREACH=3. The API started successfully, and /health returned HTTP 200 with the database connected and policy lending_voice_v1 loaded. 
 
 ## 7. Trade-Off Analysis & Scalability Limits
 * **Space vs. Speed:** Storing per-turn `turn_evaluations` and `violation_evidences` increases storage per call but guarantees turn-level auditability.
