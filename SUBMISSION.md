@@ -44,7 +44,7 @@ Built with React 18, Vite, and TypeScript (`frontend/`), served by FastAPI in pr
 * **10× Scale Bottlenecks & Remediation:** At 1M calls/day (~11.6 calls/s avg, projected peak above 100 calls/s), single-process `asyncio.to_thread` TF-IDF scoring and per-call `flush()` transactions become CPU and DB round-trip bottlenecks. Remediation: partition workers by `hash(call_id) % N` across processes, batch `COPY` writes into PostgreSQL, and partition `call_audits` by `audited_at_utc` month.
 
 ## 8. AI Assistance Audit Log
-* **Tools Used:** ChatGPT and Google Antigravity.
+* **Tools Used:** Google Antigravity.
 * **Debugging & Verification Fixes:**
   1. `pyproject.toml` omitted `sqlalchemy[asyncio]`, causing `ModuleNotFoundError: No module named 'greenlet'` on `create_async_engine`; fixed and locked `greenlet==3.5.6`.
   2. `pii.py` initially suppressed all credential solicitation checks whenever `"last 4 digits"` appeared in an utterance, masking CVV/OTP/PIN solicitations; scoped exemption strictly to `PAYMENT_CARD` spans.
