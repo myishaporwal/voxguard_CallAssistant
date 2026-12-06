@@ -1,8 +1,4 @@
-Submission Header: Problem 4 – AI Voice Agent Safety & Invariant Verification
-Candidate Name: MYISHA PORWAL
-Institution & Roll Identifier: Vellore Institute of Technology, Bhopal | 23BCE11519
-GitHub Repository Link: [URL]
-Target Commit Hash: [Exact 7-to-40 character SHA]
+**Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification | **Candidate Name:** MYISHA PORWAL | **Institution & Roll Identifier:** Vellore Institute of Technology, Bhopal | 23BCE11519 | **GitHub Repository Link:** https://github.com/myishaporwal/voxguard-_yubi-challenge-4 | **Target Commit Hash:** b7f4410576dab5fdada98c65d01f47c630dfb49d
 
 ## 1. Problem Definition
 Autonomous voice agents in financial services (collections, reminders, KYC) operate under strict regulatory and safety mandates. Auditing 100,000 daily calls (~1.5M turns/day) requires verifying temporal protocols, Do-Not-Call (DNC) windows, PII/PCI protection, factual ledger accuracy, and contextual coercion—without relying on slow external LLM APIs or brittle keyword matching that fails on unseen paraphrases.
