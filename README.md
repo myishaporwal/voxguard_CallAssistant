@@ -1,7 +1,5 @@
 # VoxGuard — AI Voice Agent Safety & Invariant Verification Platform
 
-**Yubi Engineering Campus Challenge — Problem 4: AI Voice Agent Safety & Invariant Verification**
-
 VoxGuard continuously audits autonomous financial voice-agent call transcripts against versioned safety policies (`lending_voice_v1`) to enforce regulatory compliance, PII/PCI protection, factual financial grounding, protocol ordering, and contextual safety at scale.
 
 ---
